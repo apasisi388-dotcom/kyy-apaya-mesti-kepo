@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Bilaa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #ffcad4 0%, #ffb3c1 50%, #ff85a1 100%);
+            --pink-dark: #ff4d6d;
+            --pink-deep: #c9184a;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Boneka Beruang & Hati */
+        .floating-dolls {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .doll {
+            position: absolute;
+            font-size: 28px;
+            animation: float 5s ease-in-out infinite;
+            opacity: 0.75;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+
+        /* Screen Wrapper */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            padding: 24px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            position: absolute;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* POPUP MODAL */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .popup-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .popup-icon.error { border: 3px solid var(--pink-dark); color: var(--pink-dark); }
+        .popup-icon.success { border: 3px solid #4ade80; color: #4ade80; }
+
+        .popup-btn {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-top: 20px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* --- SCREEN 1: SPLASH (Sesuai 1779962915494.jpeg + Tombol Next) --- */
+        .splash-container {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .splash-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid white;
+            width: 0;
+            margin-left: auto;
+            margin-right: auto;
+            animation: typing 2.5s steps(30) forwards, blink 0.75s step-end infinite;
+        }
+
+        .splash-name {
+            font-size: 52px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transform: scale(0.8);
+            margin-bottom: 30px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.6s forwards;
+        }
+
+        .btn-splash-next {
+            background: white;
+            color: var(--pink-deep);
+            border: none;
+            padding: 12px 45px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            animation: popIn 0.5s ease 3.1s forwards;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- SCREEN 2: PIN --- */
+        .pin-title { color: white; font-size: 26px; font-weight: 700; margin-bottom: 25px; }
+        .pin-dots { display: flex; gap: 12px; margin-bottom: 40px; }
+        .dot { width: 18px; height: 18px; border: 2px solid white; border-radius: 50%; }
+        .dot.filled { background: white; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; max-width: 280px; }
+        .key { background: rgba(255, 255, 255, 0.25); border: 2px solid rgba(255, 255, 255, 0.4); color: white; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: 700; cursor: pointer; }
+        .key:active { background: rgba(255, 255, 255, 0.5); }
+        .key.clear { font-size: 14px; font-weight: 700; }
+
+        /* --- SCREEN 3: SURAT --- */
+        .letter-card { background: var(--card-bg); border-radius: 24px; padding: 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .letter-title { font-size: 24px; font-weight: 700; color: var(--pink-deep); margin-bottom: 15px; text-align: left; }
+        .letter-text { font-size: 14px; color: #333; font-weight: 600; line-height: 1.7; text-align: justify; margin-bottom: 25px; }
+        .btn-next { background: var(--pink-dark); color: white; border: none; padding: 12px 40px; border-radius: 25px; font-weight: 700; font-size: 16px; cursor: pointer; }
+
+        /* --- SCREEN 4: QUESTION (FIXED JARAk & POSISI - Sesuai 1779962951145.jpeg) --- */
+        .q-title { color: white; font-size: 28px; font-weight: 700; margin-bottom: 50px; text-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
+        
+        /* Container tombol menggunakan flex box biar otomatis berjarak aman */
+        .btn-box {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px; /* Jarak renggang antar tombol awal */
+        }
+
+        .btn-choice {
+            padding: 14px 35px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #btnYes {
+            background: white;
+            color: var(--pink-deep);
+        }
+
+        #btnNo {
+            background: var(--pink-deep);
+            color: white;
+            position: relative; /* Diubah jadi relative agar sejajar rapi dari awal */
+            transition: all 0.15s ease;
+            z-index: 99;
+        }
+
+        /* --- SCREEN 5: FINAL FORM --- */
+        .final-title { color: white; font-size: 34px; font-weight: 700; margin-bottom: 15px; }
+        .final-subtitle { color: white; font-size: 15px; font-weight: 600; margin-bottom: 30px; line-height: 1.6; }
+        .date-input { width: 100%; background: white; border: none; border-radius: 16px; padding: 16px; font-size: 15px; font-weight: 600; outline: none; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <!-- Animasi Boneka & Hati -->
+    <div class="floating-dolls">
+        <div class="doll" style="top: 8%; left: 8%;">🧸</div>
+        <div class="doll" style="top: 15%; right: 12%; animation-delay: 1s;">🤍</div>
+        <div class="doll" style="top: 65%; left: 10%; animation-delay: 2s;">🧸</div>
+        <div class="doll" style="top: 75%; right: 10%; animation-delay: 3s;">💖</div>
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div class="popup-overlay" id="customPopup">
+        <div class="popup-card">
+            <div class="popup-icon error" id="popupIcon">✕</div>
+            <h3 style="font-size: 22px; margin-bottom: 10px; color: #333;" id="popupTitle">PIN Salah!</h3>
+            <p style="font-size: 15px; color: #555; font-weight: 600; line-height: 1.5;" id="popupMessage">Salah nih 😜 Coba pakai tanggal lahir kamu</p>
+            <button class="popup-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 1: SPLASH (Teks Jelas + Tombol Next Sesuai Request) -->
+    <div class="screen active" id="scrSplash">
+        <div class="splash-container">
+            <h2 class="splash-title">I made this website just for u</h2>
+            <h1 class="splash-name">"Bilaa"</h1>
+            <button class="btn-splash-next" onclick="nextScreen('scrPin')">Next</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: PIN -->
+    <div class="screen" id="scrPin">
+        <h2 class="pin-title">Masukan PIN Rahasia</h2>
+        <div class="pin-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <div class="keypad">
+            <div class="key" onclick="pressKey('1')">1</div>
+            <div class="key" onclick="pressKey('2')">2</div>
+            <div class="key" onclick="pressKey('3')">3</div>
+            <div class="key" onclick="pressKey('4')">4</div>
+            <div class="key" onclick="pressKey('5')">5</div>
+            <div class="key" onclick="pressKey('6')">6</div>
+            <div class="key" onclick="pressKey('7')">7</div>
+            <div class="key" onclick="pressKey('8')">8</div>
+            <div class="key" onclick="pressKey('9')">9</div>
+            <div class="key" style="opacity: 0; pointer-events: none;"></div>
+            <div class="key" onclick="pressKey('0')">0</div>
+            <div class="key clear" onclick="pressKey('CLEAR')">CLEAR</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: SURAT UTAMA -->
+    <div class="screen" id="scrLetter">
+        <div class="letter-card">
+            <h2 class="letter-title">Hai Bilaa punya kyy kiuu,</h2>
+            <p class="letter-text">
+                Aku cuma mau jujur sedikit. Akhir-akhir ini aku sadar kalau aku nyaman banget sama kamu. Ngobrol sama kamu bikin hari aku terasa lebih ringan. Aku nggak tau kamu ngerasa hal yang sama atau nggak, dan aku nggak mau maksa apa-apa. Aku cuma nggak mau terus nyimpen perasaan ini sendirian. Kalau kamu mau, aku pengen kenal kamu lebih dekat lagi. Kalau pun nggak, aku tetap menghargai kamu seperti biasa. Itu aja. Dan setelah semua yang aku tulis ini... ada satu hal lagi yang belum aku bilang ke kamu 🤍 
+                eee apaa yaa i love you... ahakkk, ada lagi coba pencet next
+            </p>
+            <button class="btn-next" onclick="nextScreen('scrQuestion')">Next?</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: PERTANYAAN (Tombol Berjarak Rapi & Tidak Menempel) -->
+    <div class="screen" id="scrQuestion">
+        <h2 class="q-title">“Will you be my girlfriend? 🤍”</h2>
+        <div class="btn-box">
+            <button class="btn-choice" id="btnYes" onclick="nextScreen('scrFinal')">💖 Yes!</button>
+            <button class="btn-choice" id="btnNo" onmouseover="moveNoButton()" onclick="moveNoButton()" ontouchstart="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: FORM HASIL AKHIR -->
+    <div class="screen" id="scrFinal">
+        <h1 class="final-title">Yeeay! ❤️❤️❤️</h1>
+        <p class="final-subtitle">
+            You just made me the happiest person alive. 🤍 Thank you for choosing me. I promise I'll take care of your heart.! Sekarang kasih tau aku, date pertama kita mau ngapain? main mobil balap?
+        </p>
+        <input type="text" class="date-input" id="datePlan" placeholder="Tulis rencana date kita...">
+        <button class="btn-next" onclick="submitPlan()">Kirim</button>
+    </div>
+
+    <script>
+        // --- KONFIGURASI PIN ---
+        const CORRECT_PIN = "101612"; // Ganti dengan tanggal lahir Bilaa pilihanmu
+
+        let currentPin = "";
+        const dots = document.querySelectorAll('.dot');
+
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // --- SISTEM PASSWORD/PIN ---
+        function pressKey(key) {
+            if (key === 'CLEAR') {
+                currentPin = "";
+            } else {
+                if (currentPin.length < 6) currentPin += key;
+            }
+            
+            dots.forEach((dot, idx) => {
+                if (idx < currentPin.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            });
+
+            if (currentPin.length === 6) {
+                setTimeout(() => {
+                    if (currentPin === CORRECT_PIN) {
+                        nextScreen('scrLetter');
+                    } else {
+                        showPopup("PIN Salah!", "Salah nih 😜 Coba pakai tanggal lahir kamu", "error");
+                        currentPin = "";
+                        dots.forEach(d => d.classList.remove('filled'));
+                    }
+                }, 200);
+            }
+        }
+
+        // --- ATURAN POPUP MODAL ---
+        function showPopup(title, message, type) {
+            const overlay = document.getElementById('customPopup');
+            const icon = document.getElementById('popupIcon');
+            document.getElementById('popupTitle').innerText = title;
+            document.getElementById('popupMessage').innerText = message;
+
+            if (type === 'success') {
+                icon.className = "popup-icon success"; icon.innerText = "✓";
+            } else {
+                icon.className = "popup-icon error"; icon.innerText = "✕";
+            }
+            overlay.style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('customPopup').style.display = 'none';
+        }
+
+        // --- LOGIKA TOMBOL NO MENGHINDAR KABUR ---
+        function moveNoButton() {
+            const btnNo = document.getElementById('btnNo');
+            
+            // Ubah ke absolute hanya ketika mulai menghindar agar tidak bentrok posisi awal
+            if(btnNo.style.position !== 'absolute') {
+                btnNo.style.position = 'absolute';
+            }
+            
+            // Jarak melompat acak aman di dalam area kotak tombol
+            const randomX = Math.floor(Math.random() * 220) - 110; 
+            const randomY = Math.floor(Math.random() * 140) - 30; 
+            
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // --- TOMBOL KIRIM DATE ---
+        function submitPlan() {
+            const plan = document.getElementById('datePlan').value;
+            if (!plan.trim()) {
+                showPopup("Isi Dulu Yuk!", "Tulis rencana date seru versi kamu yaa~", "error");
+                return;
+            }
+            showPopup("Berhasil!", `Rencana kamu untuk "${plan}" sudah aku simpan!\n\nJangan lupa kirim screenshotnya ke aku ya! ❤️
+            #kyyganteng`, "success");
+        }
+    </script>
+</body>
+</html>
